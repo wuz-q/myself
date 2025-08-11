@@ -1,0 +1,828 @@
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="”renderer”" content="”webkit”">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>人民邮电出版社</title>
+  
+
+<link rel="shortcut icon" href="/static/eleBusiness/img/favicon.ico" charset="UTF-8">
+<link rel="stylesheet" href="/static/plugins/bootstrap/css/bootstrap.min.css">
+<link rel="stylesheet" href="/static/portal/css/iconfont.css">
+<link rel="stylesheet" href="/static/portal/tools/iconfont.css">
+<link rel="stylesheet" href="/static/portal/css/font.css">
+<link rel="stylesheet" href="/static/interface/css/sitefont.css">
+<link rel="stylesheet" href="/static/interface/css/common.css">
+<link rel="stylesheet" href="/static/interface/css/bar.css">
+<link rel="stylesheet" href="/static/interface/css/header.css">
+<link rel="stylesheet" href="/static/interface/css/footer.css">
+
+<script type="text/javascript" async="" src="https://dn-growing.qbox.me/vds.js"></script><script type="text/javascript" src="/static/portal/js/jquery-1.11.3.min.js"></script>
+<script type="text/javascript" src="/static/dist/js/vue.js"></script>
+
+<script type="text/javascript">
+    var _vds = _vds || [];
+    window._vds = _vds;
+    (function(){
+        _vds.push(['setAccountId', '9311c428042bb76e']);
+        (function() {
+            var vds = document.createElement('script');
+            vds.type='text/javascript';
+            vds.async = true;
+            vds.src = ('https:' == document.location.protocol ? 'https://' : 'http://') + 'dn-growing.qbox.me/vds.js';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(vds, s);
+        })();
+    })();
+</script>
+
+  <link rel="stylesheet" href="/static/portal/css/swiper-3.4.1.min.css">
+  <script type="text/javascript" src="/static/portal/js/swiper-3.4.1.jquery.min.js"></script>
+  <link rel="stylesheet" href="/static/interface/css/index.css">
+</head>
+<body>
+<!-- header -->
+
+
+
+<div id="header"><div class="container"><div class="row header"><div class="col-md-4"><a href="/" class="logo"><img src="/static/interface/img/logo.png" alt="人民邮电出版社有限公司"></a></div> <div class="col-md-8 tools"><div class="jump"><a href="/login" target="_blank">登录</a> |
+          <a href="/reg">注册</a> <!----></div> <div class="search"><input type="text" placeholder="书名、作者、书号、关键词"> <button type="button">搜索</button></div></div></div></div> <div class="container-fluid navigator"><div class="row"><div class="container nav-box"><div class="row"><a href="javascript:;" class="active item">首页</a><a href="javascript:;" class="item">工作动态</a><a href="javascript:;" class="item">企业党建</a><a href="javascript:;" class="item">图书</a><a href="javascript:;" class="item">期刊</a><a href="javascript:;" class="item">服务</a><a href="javascript:;" class="item">招贤纳士</a><a href="javascript:;" class="item">关于我们</a></div></div></div></div></div>
+
+<script>
+  let header = new Vue({
+    el: '#header',
+    data: {
+        keyword: '',
+        userName: '',
+        cartNum: 0,
+        navList: [],
+        thisUrl: window.location.pathname
+    },
+    mounted: function() {
+      if ('' === '1')
+        this.toService()
+      this.getUserInfo()
+      this.getNavigator()
+    },
+    methods: {
+      /**
+       * 滚动到服务
+       **/
+      toService: function() {
+        setTimeout(function () {
+          let _top = $('#service').offset().top - 50;
+          $('body,html').animate({
+            scrollTop: _top + 'px'
+          }, 500);
+        }, 500);
+      },
+      
+      getUserInfo: function() {
+        let $this = this
+        $.ajax({
+          url: '/login/getUserName',
+          success: function (res) {
+            if (res.success) {
+              $this.userName = res.data
+              $this.getCartNum()
+            }
+          }
+        });
+      },
+      
+      toSearch: function() {
+        let $this = this
+		if(!!window.ActiveXObject || "ActiveXObject" in window){
+              window.location.href='/search?keyword=' + encodeURIComponent($this.keyword);
+          } else {
+              window.open('/search?keyword=' + $this.keyword);
+          }
+       
+      },
+      
+      getCartNum: function() {
+        let $this = this
+        if ($this.userName) {
+          $.ajax({
+            type: 'POST',
+            url: '/shopCart/getShopCartList',
+            dataType: 'json',
+            async: false,
+            success: function (res) {
+              $this.items = res.data;
+              let carSums = 0;
+              $.each($this.items, function (index, item) {
+                carSums += item.quantity;
+              });
+              $this.cartNum = carSums;
+            },
+            error: function (msg) {
+              console.log(msg);
+            }
+          });
+        }
+      },
+      
+      getNavigator: function() {
+        let $this = this
+        $.ajax({
+          url: '/headNav/getHeadNavForGrid',
+          success: function (res) {
+            if (res.success) {
+              $this.navList = res.data
+            }
+          }
+        });
+      },
+      
+      navClick: function(data) {
+        let $this = this
+        let url = data.urlType === 2 ? data.sectionUrl : '' + data.sectionUrl
+        let target = data.sectionUrl.indexOf('http') >= 0
+        if (data.sectionUrl === '#sevice') {
+          if ($this.thisUrl !== '/') window.location.href = '/?path=1'
+          else $this.toService()
+        } else if (target)
+          window.open(url)
+        else window.location.href = url
+      }
+    }
+  })
+</script>
+
+<div class="container">
+  <!-- 轮播 -->
+  <div class="row">
+    
+
+<div class="banner">
+    <div class="swiper-container slide_box swiper-container-horizontal">
+        <div class="swiper-wrapper" id="banner_slide" style="transform: translate3d(-6000px, 0px, 0px); transition-duration: 1000ms;"><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="4" style="width: 1200px;"><a href="/p/news/1622165198466.html" target="_blank"><img src="/upload//2021/05/c8853d9ab4164588b00c54fa8c732e2e.jpg" alt="4"><p>图解｜一图读懂民法典</p></a></div><div class="swiper-slide swiper-slide-duplicate-next" data-swiper-slide-index="0" style="width: 1200px;"><a href="/partyHS" target="_blank"><img src="/upload//2021/04/589636faddbf4687a241932e6dd28928.jpg" alt="0"><p>学党史  悟思想  办实事  开新局</p></a></div><div class="swiper-slide" data-swiper-slide-index="1" style="width: 1200px;"><a href="/partyBU" target="_blank"><img src="/upload//2021/04/278010aaadd049318055ca53929639a8.jpg" alt="1"><p>庆祝中国共产党成立100周年</p></a></div><div class="swiper-slide" data-swiper-slide-index="2" style="width: 1200px;"><a href="/p/news/1609812702584.html" target="_blank"><img src="/upload//2021/04/e1c9ea6f725949409367a3c71de6e7b7.jpg" alt="2"><p>学习贯彻党的十九届五中全会精神</p></a></div><div class="swiper-slide swiper-slide-prev" data-swiper-slide-index="3" style="width: 1200px;"><a href="/p/news/1618193505398.html" target="_blank"><img src="/upload//2021/04/101b945f51b24d8ba90e7e68efe15461.jpg" alt="3"><p>全民国家安全教育日普法宣传教育</p></a></div><div class="swiper-slide swiper-slide-active" data-swiper-slide-index="4" style="width: 1200px;"><a href="/p/news/1622165198466.html" target="_blank"><img src="/upload//2021/05/c8853d9ab4164588b00c54fa8c732e2e.jpg" alt="4"><p>图解｜一图读懂民法典</p></a></div><div class="swiper-slide swiper-slide-duplicate swiper-slide-next" data-swiper-slide-index="0" style="width: 1200px;"><a href="/partyHS" target="_blank"><img src="/upload//2021/04/589636faddbf4687a241932e6dd28928.jpg" alt="0"><p>学党史  悟思想  办实事  开新局</p></a></div></div>
+        <!-- 如果需要分页器 -->
+        <div class="swiper-pagination slide_page swiper-pagination-bullets"><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span></div>
+
+        <!-- 如果需要导航按钮 -->
+        <div class="swiper-button-prev slide_button slide_prev">
+            <i class="icon siteFont site-left"></i>
+        </div>
+        <div class="swiper-button-next slide_button slide_next">
+            <i class="icon siteFont site-right"></i>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(function () {
+        $.ajax({
+            url: '/photos/getCarouselListForPortal',
+            dataType: 'json',
+            success: function (data) {
+                $.each(data.data, function (index, item) {
+                    var sectionUrl = '';
+                    if (item.urlType == 2) {
+                        sectionUrl = item.photoUrl;
+                    } else {
+                        var time = new Date();
+                        sectionUrl = '' + item.photoUrl;
+                    }
+                    var str = sectionUrl === "javascript:void(0);" ? '<div class="swiper-slide"><a href="' + sectionUrl +
+                        '"><img src="' + item.picPath + '" alt="' + index + '"></a><p>' +
+                        item.mainTitle + '</p></div>' :
+                        '<div class="swiper-slide"><a href="' + sectionUrl +
+                        '" target="_blank"><img src="' + item.picPath + '" alt="' + index + '"><p>' +
+                        item.mainTitle + '</p></a></div>';
+                    $('#banner_slide').append(str);
+                });
+                var mySwiper = new Swiper('.slide_box', {
+                    direction: 'horizontal',
+                    loop: true,
+                    autoplay: 3000,
+                    simulateTouch: false,
+                    speed: 1000,
+                    effect: 'slide',
+
+                    pagination: '.slide_page',
+
+                    nextButton: '.slide_next',
+                    prevButton: '.slide_prev'
+                });
+
+                $('.slide_page').on('mouseover', '.swiper-pagination-bullet', function () {
+                    var index = $(this).index();
+                    if (index + 1 !== mySwiper.activeIndex) {
+                        mySwiper.slideTo(index + 1, 500, false);//切换到第一个slide，速度为1秒
+                    }
+                });
+                $('.slide_box').hover(function () {
+                    mySwiper.stopAutoplay();
+                }, function () {
+                    mySwiper.startAutoplay();
+                });
+            }
+        });
+    });
+</script>
+
+  </div>
+
+  <div class="row line">
+      <div class="col-10">
+          <div class="col">
+      <!-- 时政要闻 -->
+          
+
+<style>
+    .news-list {
+        display: flex;
+    }
+    .news-list_item {
+        width: 50% !important;
+    }
+    .news-list_rigth {
+        padding: 0 10px;
+        margin-left: 20px;
+    }
+</style>
+<div class="news" id="currentAffairs">
+
+    <div class="title">
+        <i class="party"></i>
+        <span>时政要闻</span>
+        <a href="/ca" target="_blank">更多</a>
+    </div>
+
+    <div class="news-list">
+        
+
+        <div class="slide news-list_item">
+            
+            <div class="many">
+                <div class="swiper-container swiper-container-horizontal" id="currentAffairs-slide">
+                    <div class="swiper-wrapper" style="transform: translate3d(-560px, 0px, 0px); transition-duration: 0ms;"><div class="swiper-slide swiper-slide-duplicate swiper-slide-prev" data-swiper-slide-index="3" style="width: 560px;"><a href="/p/news/1625047392734.html" target="_blank"><img src="/upload/2021/06/f02d5bd55d194f0ea574a822f3bb00bc.jpg"><p>习近平在庆祝中国共产党成立100周年“七一勋章”颁授仪式上发表重要讲话</p></a></div><div class="swiper-slide swiper-slide-active" data-swiper-slide-index="0" style="width: 560px;"><a href="/p/news/1625708065812.html" target="_blank"><img src="/upload/2021/07/d0a613219f5b4cc7b660579481720414.jpg"><p>习近平出席中国共产党与世界政党领导人峰会并发表主旨讲话</p></a></div><div class="swiper-slide swiper-slide-next" data-swiper-slide-index="1" style="width: 560px;"><a href="/p/news/1625467335203.html" target="_blank"><img src="/upload/2021/07/f7b1d20bb78a42ffb7853264c6b151c5.jpg"><p>庆祝中国共产党成立100周年大会隆重举行 习近平发表重要讲话</p></a></div><div class="swiper-slide" data-swiper-slide-index="2" style="width: 560px;"><a href="/p/news/1625478467716.html" target="_blank"><img src="/upload/2021/07/91b08536f3a3453e901887288e8885f7.jpg"><p>习近平：学史明理 学史增信 学史崇德 学史力行</p></a></div><div class="swiper-slide swiper-slide-duplicate-prev" data-swiper-slide-index="3" style="width: 560px;"><a href="/p/news/1625047392734.html" target="_blank"><img src="/upload/2021/06/f02d5bd55d194f0ea574a822f3bb00bc.jpg"><p>习近平在庆祝中国共产党成立100周年“七一勋章”颁授仪式上发表重要讲话</p></a></div><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="0" style="width: 560px;"><a href="/p/news/1625708065812.html" target="_blank"><img src="/upload/2021/07/d0a613219f5b4cc7b660579481720414.jpg"><p>习近平出席中国共产党与世界政党领导人峰会并发表主旨讲话</p></a></div></div>
+                    <!-- 如果需要分页器 -->
+                    <div class="swiper-pagination news-page party-page swiper-pagination-clickable swiper-pagination-bullets"><span class="swiper-pagination-bullet swiper-pagination-bullet-active">1</span><span class="swiper-pagination-bullet">2</span><span class="swiper-pagination-bullet">3</span><span class="swiper-pagination-bullet">4</span></div>
+                </div>
+            </div>
+        </div>
+
+        
+
+        <ul class="news-list_item news-list_rigth"><li><a href="/p/news/1625708065812.html" target="_blank"><span class="name">习近平出席中国共产党与世界政党领导人峰会并发表主旨讲话</span><span class="date">2021-07-07</span></a></li><li><a href="/p/news/1625478700937.html" target="_blank"><span class="name">百年梦圆照此心——以习近平同志为核心的党中央引领全面建成小康社会纪实</span><span class="date">2021-07-03</span></a></li><li><a href="/p/news/1625467335203.html" target="_blank"><span class="name">庆祝中国共产党成立100周年大会隆重举行 习近平发表重要讲话</span><span class="date">2021-07-02</span></a></li><li><a href="/p/news/1625467655250.html" target="_blank"><span class="name">习近平：在庆祝中国共产党成立100周年大会上的讲话</span><span class="date">2021-07-02</span></a></li><li><a href="/p/news/1625478467716.html" target="_blank"><span class="name">习近平：学史明理 学史增信 学史崇德 学史力行</span><span class="date">2021-07-02</span></a></li><li><a href="/p/news/1625047392734.html" target="_blank"><span class="name">习近平在庆祝中国共产党成立100周年“七一勋章”颁授仪式上发表重要讲话</span><span class="date">2021-06-30</span></a></li><li><a href="/p/news/1625047147156.html" target="_blank"><span class="name">庆祝中国共产党成立100周年文艺演出《伟大征程》在京盛大举行 习近平等出席观看</span><span class="date">2021-06-29</span></a></li><li><a href="/p/news/1625046950094.html" target="_blank"><span class="name">习近平主持中共中央政治局第三十一次集体学习并发表重要讲话</span><span class="date">2021-06-26</span></a></li></ul>
+    </div>
+
+
+</div>
+
+<script>
+    //获取新闻列表
+    $.ajax({
+        url: '/newsInfo/getCurrentAffairsForPortal',
+        method: 'get',
+        dataType: 'json',
+        success: function (res) {
+            setCurrentAffairsTop(res.data.news4)
+            setCurrentAffairsList(res.data.news6)
+        }
+    })
+
+    //设置上边
+    function setCurrentAffairsTop(list) {
+        let ids = []
+        $.each(list, function (index, item) {
+            if (item.id) ids.push(item.id)
+        })
+        if (ids.length === 1) {
+            let data = null
+            $.each(list, function (index, item) {
+                if (item.id === ids[0])
+                    data = item
+            })
+            $('#currentAffairs .single').append('<a href="' + data.staticInfoUrl
+                + '" target="_blank"><img src="' + data.picPath
+                + '" alt="' + data.mainTitle + '"><p>' + data.mainTitle
+                + '</p></a>').show()
+            $('#currentAffairs .many').remove()
+        }
+        if (ids.length > 1) {
+            $('#currentAffairs .single').remove()
+            $('#currentAffairs .many').show()
+            $.each(list, function (index, item) {
+                if (item.id) {
+                    let str = '<div class="swiper-slide"><a href="' + item.staticInfoUrl
+                        + '" target="_blank"><img src="' + item.picPath
+                        + '"><p>' + item.mainTitle + '</p></a></div>'
+                    $('#currentAffairs .swiper-wrapper').append(str)
+                }
+            })
+            let trendSwiper = new Swiper('#currentAffairs-slide', {
+                direction: 'horizontal',
+                loop: true,
+                autoplay: false,
+                simulateTouch: false,
+                speed: 1000,
+                effect: 'slide',
+                pagination: '.party-page',
+                paginationClickable: true,
+                paginationBulletRender: function (swiper, index, className) {
+                    return '<span class="' + className + '">' + (index + 1) + '</span>';
+                }
+            });
+        }
+    }
+
+    //设置列表
+    function setCurrentAffairsList(list) {
+        if (list.length) {
+            $.each(list, function (index, item) {
+                let str = '<li><a href="' + item.staticInfoUrl
+                    + '" target="_blank"><span class="name">' + item.mainTitle
+                    + '</span><span class="date">' + item.newsDate.split('+')[0]
+                    + '</span></a></li>'
+                $('#currentAffairs ul').append(str)
+            })
+        }
+    }
+</script>
+          </div>
+      </div>
+  </div>
+
+
+
+  <div class="row line">
+    <div class="col-5">
+      <div class="col">
+        <!-- 企业党建 -->
+          
+
+<div class="news" id="party">
+  <div class="title">
+    <i class="party"></i>
+    <span>企业党建</span>
+    <a href="/party" target="_blank">更多</a>
+  </div>
+  <div class="slide">
+    <div class="single"><a href="/p/news/1625093371453.html" target="_blank"><img src="/upload/2021/07/e39e80a384c84b5a9023fa1517efdbc8.jpg" alt="人民邮电出版社有限公司召开庆祝中国共产党成立100周年党员大会"><p>人民邮电出版社有限公司召开庆祝中国共产党成立100周年党员大会</p></a></div>
+    
+  </div>
+  <ul><li><a href="/p/news/1625093275687.html" target="_blank"><span class="name">我社召开2021年第二季度党委理论学习中心组（扩大）学习会</span><span class="date">2021-06-18</span></a></li><li><a href="/p/news/1622797564816.html" target="_blank"><span class="name">我社开展党性教育培训活动：弘扬传承红旗渠精神 凝聚奋进力量</span><span class="date">2021-06-04</span></a></li><li><a href="/p/news/1620450536795.html" target="_blank"><span class="name">人民邮电出版社有限公司组织中层以上领导干部赴北京市全面从严治党警示教育基地开展廉政教育活动</span><span class="date">2021-05-08</span></a></li><li><a href="/p/news/1619596024272.html" target="_blank"><span class="name">世界读书日我社举办多彩活动&nbsp;推动党史学习教育走深走实</span><span class="date">2021-04-28</span></a></li><li><a href="/p/news/1619588758301.html" target="_blank"><span class="name">深化党史学习教育 线上线下同祭英烈</span><span class="date">2021-04-20</span></a></li><li><a href="/p/news/1618378388855.html" target="_blank"><span class="name">人民邮电出版社有限公司召开党史学习教育和庆祝建党100周年工作动员部署会</span><span class="date">2021-04-14</span></a></li></ul>
+</div>
+
+<script>
+  //获取新闻列表
+  $.ajax({
+    url: '/newsInfo/getPartyBuildingForGrid',
+    method: 'get',
+    dataType: 'json',
+    success: function (res) {
+      setPartyTop(res.data.news4)
+      setPartyList(res.data.news6)
+    }
+  })
+
+  //设置上边
+  function setPartyTop(list) {
+    let ids = []
+    $.each(list, function (index, item) {
+      if (item.id) ids.push(item.id)
+    })
+    if (ids.length === 1) {
+      let data = null
+      $.each(list, function (index, item) {
+        if (item.id === ids[0])
+          data = item
+      })
+      $('#party .single').append('<a href="' + data.staticInfoUrl
+        + '" target="_blank"><img src="' + data.picPath
+        + '" alt="' + data.mainTitle + '"><p>' + data.mainTitle
+        + '</p></a>').show()
+      $('#party .many').remove()
+    }
+    if (ids.length > 1) {
+      $('#party .single').remove()
+      $('#party .many').show()
+      $.each(list, function (index, item) {
+        if (item.id) {
+          let str = '<div class="swiper-slide"><a href="' + item.staticInfoUrl
+            + '" target="_blank"><img src="' + item.picPath
+            + '"><p>' + item.mainTitle + '</p></a></div>'
+          $('#party .swiper-wrapper').append(str)
+        }
+      })
+      let trendSwiper = new Swiper('#party-slide', {
+        direction: 'horizontal',
+        loop: true,
+        autoplay: false,
+        simulateTouch: false,
+        speed: 1000,
+        effect: 'slide',
+        pagination: '.party-page',
+        paginationClickable: true,
+        paginationBulletRender: function (swiper, index, className) {
+          return '<span class="' + className + '">' + (index + 1) + '</span>';
+        }
+      });
+    }
+  }
+
+  //设置列表
+  function setPartyList(list) {
+    if (list.length) {
+      $.each(list, function (index, item) {
+        let str = '<li><a href="' + item.staticInfoUrl
+          + '" target="_blank"><span class="name">' + item.mainTitle
+          + '</span><span class="date">' + item.newsDate.split('+')[0]
+          + '</span></a></li>'
+        $('#party ul').append(str)
+      })
+    }
+  }
+</script>
+      </div>
+    </div>
+    <div class="col-5">
+      <div class="col">
+        <!-- 工作动态 -->
+          
+
+<div class="news" id="trend">
+  <div class="title">
+    <i class="trend"></i>
+    <span>工作动态</span>
+    <a href="/newsInfo/list" target="_blank">更多</a>
+  </div>
+  <div class="slide">
+    
+    <div class="many">
+      <div class="swiper-container swiper-container-horizontal" id="trend-slide">
+        <div class="swiper-wrapper" style="transform: translate3d(-550px, 0px, 0px); transition-duration: 0ms;"><div class="swiper-slide swiper-slide-duplicate swiper-slide-prev" data-swiper-slide-index="3" style="width: 550px;"><a href="/p/news/1625031829109.html" target="_blank"><img src="/upload/2021/06/683bd0788fed42e1b64e10e6b6be8ea9.jpg"><p>深入开展“我为群众办实事”实践活动  我社举行新版《著作权法》专题讲座</p></a></div><div class="swiper-slide swiper-slide-active" data-swiper-slide-index="0" style="width: 550px;"><a href="/p/news/1625016885359.html" target="_blank"><img src="/upload/2021/06/987bc18047a042f98cb6e5166e4764c8.jpg"><p>我爱我社 我最文明  2021年度文明部室创建活动正式启动</p></a></div><div class="swiper-slide swiper-slide-next" data-swiper-slide-index="1" style="width: 550px;"><a href="/p/news/1625017339984.html" target="_blank"><img src="/upload/2021/06/125c839579f84428ac48008789bafb54.jpg"><p>坚定科技自立自强，走高质量发展的创新之路——《中国科技之路》新书发布</p></a></div><div class="swiper-slide" data-swiper-slide-index="2" style="width: 550px;"><a href="/p/news/1625820159515.html" target="_blank"><img src="/upload/2021/07/b86861697a5c4f85ad51e2f84b587928.jpg"><p>我社2021年“安全生产月”活动圆满结束</p></a></div><div class="swiper-slide swiper-slide-duplicate-prev" data-swiper-slide-index="3" style="width: 550px;"><a href="/p/news/1625031829109.html" target="_blank"><img src="/upload/2021/06/683bd0788fed42e1b64e10e6b6be8ea9.jpg"><p>深入开展“我为群众办实事”实践活动  我社举行新版《著作权法》专题讲座</p></a></div><div class="swiper-slide swiper-slide-duplicate swiper-slide-duplicate-active" data-swiper-slide-index="0" style="width: 550px;"><a href="/p/news/1625016885359.html" target="_blank"><img src="/upload/2021/06/987bc18047a042f98cb6e5166e4764c8.jpg"><p>我爱我社 我最文明  2021年度文明部室创建活动正式启动</p></a></div></div>
+        <!-- 如果需要分页器 -->
+        <div class="swiper-pagination news-page trend-page swiper-pagination-clickable swiper-pagination-bullets"><span class="swiper-pagination-bullet swiper-pagination-bullet-active">1</span><span class="swiper-pagination-bullet">2</span><span class="swiper-pagination-bullet">3</span><span class="swiper-pagination-bullet">4</span></div>
+      </div>
+    </div>
+  </div>
+  <ul><li><a href="/p/news/1625196762532.html" target="_blank"><span class="name">我社成功组织召开“出版界庆祝中国共产党成立100周年摄影作品征集活动”评审会</span><span class="date">2021-06-23</span></a></li><li><a href="/p/news/1621850629736.html" target="_blank"><span class="name">人民邮电出版社有限公司2021~2024年度图书及音像产品运输服务项目中标公告</span><span class="date">2021-05-24</span></a></li><li><a href="/p/news/1615285100509.html" target="_blank"><span class="name">大兴区委教育工委、区教委授予我社抗疫锦旗和证书</span><span class="date">2021-03-09</span></a></li><li><a href="/p/news/1612919307233.html" target="_blank"><span class="name">我社召开2021年工作会议暨职工代表大会</span><span class="date">2021-02-10</span></a></li><li><a href="/p/news/1610607670096.html" target="_blank"><span class="name">王江平副部长赴中国工信出版传媒集团宣布主要负责同志任职决定</span><span class="date">2021-01-14</span></a></li><li><a href="/p/news/1609380967409.html" target="_blank"><span class="name">落实安全发展理念  提高安全生产技能——赛维斯公司组织后勤服务人员安全知识竞赛</span><span class="date">2020-12-24</span></a></li></ul>
+</div>
+
+<script>
+  //获取新闻列表
+  $.ajax({
+    url: '/newsInfo/getWorkingTrendsForGrid',
+    method: 'get',
+    dataType: 'json',
+    success: function (res) {
+      setTrendTop(res.data.news4)
+      setTrendList(res.data.news6)
+    }
+  })
+
+  //设置上边
+  function setTrendTop(list) {
+    let ids = []
+    $.each(list, function (index, item) {
+      if (item.id) ids.push(item.id)
+    })
+    if (ids.length === 1) {
+      let data = null
+      $.each(list, function (index, item) {
+        if (item.id === ids[0])
+          data = item
+      })
+      $('#trend .single').append('<a href="' + data.staticInfoUrl
+        + '" target="_blank"><img src="' + data.picPath
+        + '" alt="' + data.mainTitle + '"><p>' + data.mainTitle
+        + '</p></a>').show()
+      $('#trend .many').remove()
+    }
+    if (ids.length > 1) {
+      $('#trend .single').remove()
+      $('#trend .many').show()
+      $.each(list, function (index, item) {
+        if (item.id) {
+          let str = '<div class="swiper-slide"><a href="' + item.staticInfoUrl
+            + '" target="_blank"><img src="' + item.picPath
+            + '"><p>' + item.mainTitle + '</p></a></div>'
+          $('#trend-slide .swiper-wrapper').append(str)
+        }
+      })
+      let trendSwiper = new Swiper('#trend-slide', {
+        direction: 'horizontal',
+        loop: true,
+        autoplay: false,
+        simulateTouch: false,
+        speed: 1000,
+        effect: 'slide',
+        pagination: '.trend-page',
+        paginationClickable: true,
+        paginationBulletRender: function (swiper, index, className) {
+          return '<span class="' + className + '">' + (index + 1) + '</span>';
+        }
+      });
+    }
+  }
+
+  //设置列表
+  function setTrendList(list) {
+    if (list.length) {
+      $.each(list, function (index, item) {
+        let str = '<li><a href="' + item.staticInfoUrl
+          + '" target="_blank"><span class="name">' + item.mainTitle
+          + '</span><span class="date">' + item.newsDate.split('+')[0]
+          + '</span></a></li>'
+        $('#trend ul').append(str)
+      })
+    }
+  }
+</script>
+      </div>
+    </div>
+  </div>
+
+  <div class="row line">
+    <div class="col-8">
+      <div class="col">
+        <!-- 精品力作 -->
+        
+
+<div id="master" class="master"><div class="title"><i class="master"></i> <span>精品力作</span></div> <div class="list"><div class="item"><div class="box"><a href="/shopping/buy?bookId=e9b48477-58f7-44c4-858d-cad2e465c593" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-27964-4/72jpg/27964_s300.jpg" alt="邮票上的天文学（第四届“三个一百”原创出版工程）"></div> <p>邮票上的天文学（第四届“三个一百”原创出版工程）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=140c53af-0fa9-4d80-ba79-a768169c9382" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-52057-9/72jpg/52057_s300.jpg" alt="科技改变中国丛书（2019年主题出版重点项目）"></div> <p>科技改变中国丛书（2019年主题出版重点项目）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=f7d8608d-fad6-4b50-8d7e-07e4e2e0ca0d" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-44355-7/72jpg/44355_s300.jpg" alt="文明之光（中华优秀出版物奖图书奖）"></div> <p>文明之光（中华优秀出版物奖图书奖）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=20a1e1b2-5765-4446-a7c0-45037b0f3575" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-47160-4/72jpg/47160_s300.jpg" alt="人工智能简史（中华优秀出版物奖图书奖）"></div> <p>人工智能简史（中华优秀出版物奖图书奖）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=033fbec6-5453-4b34-9aa8-b7539483b83e" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-49209-8/72jpg/49209_s300.jpg" alt="芯想事成（中国版协2018年度30本好书）"></div> <p>芯想事成（中国版协2018年度30本好书）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=99e8d193-00c6-42fc-b8e7-4207f0ebb432" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-51316-8/72jpg/51316_s300.jpg" alt="奇妙量子世界（2019年度“中国好书”）"></div> <p>奇妙量子世界（2019年度“中国好书”）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=31f74ba4-9afe-4fac-b95f-cba02744d61f" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-26039-0/72jpg/26039_s300.jpg" alt="科学家带你去探险丛书（国家科技进步二等奖）"></div> <p>科学家带你去探险丛书（国家科技进步二等奖）</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=0254b28d-5aeb-4cae-905c-8041f03cf6b3" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-38358-7/72jpg/38358_s300.jpg" alt="空间多维协同传输理论与关键技术（第四届中国出版政府奖图书奖）"></div> <p>空间多维协同传输理论与关键技术（第四届中国出版政府奖图书奖）</p></a></div></div></div></div>
+
+<script>
+  let master = new Vue({
+    el: '#master',
+    data: {
+        list: []
+    },
+    mounted: function() {
+      this.getList()
+    },
+    methods: {
+      //获取精品力作列表
+      getList: function() {
+        let $this = this
+        $.ajax({
+          url: '/masterpiece/getMasterpieceListForPortal',
+          method: 'get',
+          dataType: 'json',
+          success: function(res) {
+            $this.list = res.data
+          }
+        })
+      }
+    }
+  })
+</script>
+
+      </div>
+      <div class="col">
+        <!-- 新书推荐 -->
+        
+
+<div id="newBook" class="new-book"><div class="title"><i class="book"></i> <span>新书推荐</span></div> <div class="main"><div class="tabs"><span class="active">计算机</span><span class="">电子</span><span class="">科普</span><span class="">通信</span><span class="">摄影</span><span class="">经济</span><span class="">管理</span><span class="">金融与投资</span><span class="">成功/励志</span><span class="">心理学</span><span class="">设计</span><span class="">音乐</span><span class="">电影</span><span class="">美妆</span><span class="">生活</span><span class="">工业</span><span class="">绘画</span></div> <div class="list"><div class="item"><div class="box"><a href="/shopping/buy?bookId=0508e24b-05d3-4a6c-a31f-74bdf572d321" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55985-2/72jpg/55985_s300.jpg" alt="龙芯WPS Office使用解析"></div> <p>龙芯WPS Office使用解析</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=a72da62a-449a-4e78-a7ac-60f2007e54a2" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55875-6/72jpg/55875_s300.jpg" alt="Unity 3D脚本编程与游戏开发"></div> <p>Unity 3D脚本编程与游戏开发</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=5d2b7a1a-bbb9-4775-8f51-e0f552343b4d" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55984-5/72jpg/55984_s300.jpg" alt="图神经网络导论"></div> <p>图神经网络导论</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=fedc70ae-336e-40df-9de3-b70c6bd660e1" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55694-3/72jpg/55694_s300.jpg" alt="深入解析Windows操作系统 第7版 卷1"></div> <p>深入解析Windows操作系统 第7版 卷1</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=6ac40003-598e-4749-ad08-55d69bb7b166" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55669-1/72jpg/55669_s300.jpg" alt="斯坦福数据挖掘教程 第3版"></div> <p>斯坦福数据挖掘教程 第3版</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=8e7e7d1b-2d49-4476-bdc9-61e99aed9de2" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-56084-1/72jpg/56084.jpg" alt="独角兽项目 数字化转型时代的开发传奇"></div> <p>独角兽项目 数字化转型时代的开发传奇</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=f6932f93-c017-4537-ad85-849750d883f5" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55319-5/72jpg/55319_s300.jpg" alt="AI芯片：前沿技术与创新未来"></div> <p>AI芯片：前沿技术与创新未来</p></a></div></div><div class="item"><div class="box"><a href="/shopping/buy?bookId=c62a6183-7867-4e55-a255-e701c42a371f" target="_blank"><div class="img"><img src="https://cdn.ptpress.cn/uploadimg/Material/978-7-115-55717-9/72jpg/55717_s300.jpg" alt="UNIX传奇：历史与回忆"></div> <p>UNIX传奇：历史与回忆</p></a></div></div></div></div></div>
+<script>
+  let newBook = new Vue({
+    el: '#newBook',
+    data: {
+        tagList: [],
+        active: 0,
+        list: []
+    },
+    mounted: function() {
+      this.getTagList()
+    },
+    methods: {
+      //获取分类
+      getTagList: function() {
+        let $this = this
+        $.ajax({
+          url: '/recommendBook/getRecommendTypeListForPortal',
+          method: 'get',
+          dataType: 'json',
+          success: function(res) {
+            $this.tagList = res.data
+            if (res.data.length) $this.getList(res.data[0].bookTagId, -1)
+          }
+        })
+      },
+      //获取图书列表
+      getList: function(id, index) {
+        let $this = this
+        $this.active = index === -1 ? $this.active : index
+        $.ajax({
+          url: '/recommendBook/getRecommendBookListForPortal',
+          data: {
+            bookTagId: id
+          },
+          success: function(res) {
+            $this.list = res.data
+          }
+        })
+      }
+    }
+  })
+</script>
+
+      </div>
+      <div class="col">
+        <!-- 线上平台 -->
+        
+
+<div id="online" class="online"><div class="title"><i class="online"></i> <span>线上平台</span></div> <div class="list"><div class="item"><a href="https://www.rykaoshi.com/" target="_blank"><img src="/upload//2020/12/fc3042dec1e140339e9cc19ac7a1e58d.jpg"></a></div><div class="item"><a href="https://www.epubit.com" target="_blank"><img src="/upload//2020/05/f6fb9b1272a14a9aa4dc1c82f530958f.jpg"></a></div><div class="item"><a href="https://www.rymooc.com" target="_blank"><img src="/upload//2020/05/a765f05255b84246b047405cf6411033.jpg"></a></div><div class="item"><a href="https://www.ryjiaoyu.com" target="_blank"><img src="/upload//2020/05/1ab376ffa0bb4ef3acb9cb8597dfa379.jpg"></a></div><div class="item"><a href="http://www.ryweike.com" target="_blank"><img src="/upload//2020/06/bd02b7b3216e45e3909777f2ba9d05c3.jpg"></a></div><div class="item"><a href="http://www.proedu.com.cn" target="_blank"><img src="/upload//2020/07/0ffe9f54f168411a8db4797dcb934e17.jpg"></a></div><div class="item"><a href="https://www.huikeart.com.cn/" target="_blank"><img src="/upload//2020/06/4e31586d5e5149d4a781efd388fb18bc.jpg"></a></div><div class="item"><a href="https://www.shuyishe.com" target="_blank"><img src="/upload//2020/05/53918b45df194522b17e399233bfef37.jpg"></a></div></div></div>
+<script>
+  let online = new Vue({
+    el: '#online',
+    data: {
+        list: []
+    },
+    mounted: function() {
+      this.getList()
+    },
+    methods: {
+      //获取线上平台列表
+      getList: function() {
+        let $this = this
+        $.ajax({
+          url: '/onlinePlatform/getOnlinePlatformListForPortal',
+          method: 'get',
+          dataType: 'json',
+          success: function(res) {
+            $this.list = res.data
+          }
+        })
+      }
+    }
+  })
+</script>
+
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="col">
+        <!-- 重要荣誉 -->
+        
+
+<div id="honor" class="honor"><div class="title"><i class="honor"></i> <span>重要荣誉</span></div> <div class="list"><div class="item"><img src="/upload//2020/05/3dfdf207bbfc456da210a9a0408556b9.jpg"> </div><div class="item"><img src="/upload//2020/05/a4dcd0abc4374efeb0bb60d83df73da8.jpg"> </div><div class="item"><img src="/upload//2020/05/fb42e38e004248fda5ba4e3af2abb538.jpg"> </div><div class="item"><img src="/upload//2020/05/7be76b19100245d6918357af64a8f952.jpg"> </div><div class="item"><img src="/upload//2020/05/72062664a6804068adab58aea433afb0.jpg"> </div><div class="item"><img src="/upload//2020/05/1bca9f7ddd0d4bd19974528813a5365a.jpg"> </div></div></div>
+<script>
+  let honor = new Vue({
+    el: '#honor',
+    data: {
+        list: []
+    },
+    mounted: function() {
+      this.getList()
+    },
+    methods: {
+      //获取荣誉列表
+      getList: function() {
+        let $this = this
+        $.ajax({
+          url: '/honor/getHonorListForPortal',
+          method: 'get',
+          dataType: 'json',
+          success: function(res) {
+            $this.list = res.data
+          }
+        })
+      }
+    }
+  })
+</script>
+
+      </div>
+      <div class="col">
+        <!-- 服务 -->
+        
+
+<div id="service" class="service"><div class="title"><i class="service"></i> <span>服务</span></div> <div class="list"><div class="item"><a href="/author" target="_blank" title="作者投稿"><img src="/static/interface/img/author.png" alt="作者投稿"></a></div><div class="item"><a href="/download" target="_blank" title="资源下载"><img src="/static/interface/img/download.png" alt="资源下载"></a></div><div class="item"><a href="/newBook" target="_blank" title="新书目录"><img src="/static/interface/img/newbook.png" alt="新书目录"></a></div><div class="item"><a href="http://dealer.ptpress.cn/" target="_blank" title="经销商园地"><img src="/static/interface/img/dealer.png" alt="经销商园地"></a></div><div class="item"><a href="http://ptpress.com.cn:8989/" target="_blank" title="图书馆专区"><img src="/static/interface/img/library.png" alt="图书馆专区"></a></div></div></div>
+<script>
+  let service = new Vue({
+    el: '#service',
+    data: {
+        list: [{
+          name: '作者投稿',
+          picPath: '/static/interface/img/author.png',
+          url: '/author'
+        }, {
+          name: '资源下载',
+          picPath: '/static/interface/img/download.png',
+          url: '/download'
+        }, {
+          name: '新书目录',
+          picPath: '/static/interface/img/newbook.png',
+          url: '/newBook'
+        }, {
+          name: '经销商园地',
+          picPath: '/static/interface/img/dealer.png',
+          url: 'http://dealer.ptpress.cn/'
+        }, {
+          name: '图书馆专区',
+          picPath: '/static/interface/img/library.png',
+          url: 'http://ptpress.com.cn:8989/'
+        }]
+    }
+  })
+</script>
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- footer -->
+
+
+<div id="footer" class="container-fluid"><div class="row"><div class="top"><div class="container"><div class="row"><div class="list"><dl><dt>关于我们</dt> <dd><a href="https://www.ptpress.com.cn/about?id=c7cd9bc8-3526-4485-bfc4-75d6014e5643" target="_blank">社长寄语</a></dd><dd><a href="https://www.ptpress.com.cn/about?id=3120fe36-6627-4828-8bcf-9db8b0770abf" target="_blank">企业简介</a></dd><dd><a href="/p/z/1602889687913.html" target="_blank">组织机构</a></dd><dd><a href="https://www.ptpress.com.cn/about?id=185ad723-f0ac-46ca-8f5f-b0dfed02f1d6" target="_blank">部门介绍</a></dd></dl><dl><dt>联系我们</dt> <dd><a href="/p/z/1600078334734.html" target="_blank">读者服务</a></dd><dd><a href="/p/z/1592978151566.html" target="_blank">销售渠道服务</a></dd><dd><a href="/author" target="_blank">投稿咨询</a></dd><dd><a href="http://www.ryjiaoyu.com/article/72" target="_blank">教材服务</a></dd><dd><a href="http://ptpress.com.cn:8989/" target="_blank">图书馆服务</a></dd><dd><a href="http://dealer.ptpress.cn" target="_blank">经销商园地</a></dd></dl><dl><dt>社属公司</dt> <dd><a href="http://www.childrenfun.com.cn/" target="_blank">童趣出版</a></dd><dd><a href="https://m.weibo.cn/p/1005051935391743" target="_blank">普华文化</a></dd><dd><a href="http://www.ituring.com.cn/" target="_blank">图灵文化</a></dd><dd><a href="http://www.zhiyuanbooks.com" target="_blank">智元微库</a></dd></dl><dl><dt>友情链接</dt> <dd><a href="https://www.miit.gov.cn/" target="_blank">工业和信息化部</a></dd><dd><a href="http://www.nppa.gov.cn/?from=timeline&amp;amp;isappinstalled=0" target="_blank">国家新闻出版署</a></dd><dd><a href="https://www.ciitp.com.cn" target="_blank">中国工信出版传媒集团</a></dd><dd><a href="https://www.phei.com.cn" target="_blank">电子工业出版社</a></dd><dd><a href=" http://www.bjxintong.com.cn" target="_blank">信通传媒</a></dd></dl></div> <div class="code"><div class="item"><div class="img"><img src="/static/portal/img/wx.png" alt="官方微信"></div> <h2>关注微信</h2> <p>获取专属服务特权</p></div> <div class="item"><div class="img"><img src="/static/portal/img/wd.png" alt="官方微店"></div> <h2>关注微店</h2> <p>立即领取60元优惠券</p></div></div></div></div></div> <div class="bottom"><p>人民邮电出版社有限公司 <a href="https://beian.miit.gov.cn/" target="_blank">京ICP备05035396号-1 </a> All rights reserved <i>Copyright<span>©</span>1998-2021</i></p> <p>
+        出版物经营许可证：新出发京批字第版0151号
+        <a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=11010602130054" target="_blank"><img src="/static/portal/img/icon.png">京公网安备11010602130054号
+        </a>
+        增值电信业务经营许可证:京B2-20201559
+      </p></div></div></div>
+<script>
+  let footer = new Vue({
+    el: '#footer',
+    data: {
+        list: []
+    },
+    mounted: function() {
+      this.getList()
+    },
+    methods: {
+      /**
+       * 获取底部导航列表
+       **/
+      getList: function() {
+        let $this = this
+        $.ajax({
+          url: '/bottomNav/getBottomNavForGrid',
+          method: 'get',
+          dataType: 'json',
+          success: function(res) {
+            $this.list = res.data
+          }
+        })
+      }
+    }
+  })
+</script>
+
+<!-- right bar -->
+
+
+<div class="right-bar">
+  <div class="item">
+    <a href="javascript:;">
+      <i class="siteFont site-kefu"></i>
+      <p>服务</p>
+    </a>
+    <div class="tools_img">
+      <h3>工 作 日：8:30 - 17:00</h3>
+      <h3>联系电话：010-81055052</h3>
+    </div>
+  </div>
+  <div class="item">
+    <a href="javascript:;">
+      <i class="siteFont site-wechat"></i>
+      <p>关注微信</p>
+    </a>
+    <div class="tools_img">
+      <img src="/static/portal/img/wx.png" alt="官方微信">
+      <div>
+        <p>关注微信</p>
+        <p>获取专属服务特权</p>
+      </div>
+    </div>
+  </div>
+  <div class="item">
+    <a href="https://rmydcbs.tmall.com/" target="_blank">
+      <i class="siteFont site-tmall"></i>
+      <p>天猫旗舰店</p>
+    </a>
+  </div>
+  <div class="item goBack" style="display: block;">
+    <a href="javascript:;">
+      <i class="siteFont site-top"></i>
+      <p>返回顶部</p>
+    </a>
+  </div>
+</div>
+
+<script>
+  if ($(window).width() < 768) {
+    $('.right-bar').hide();
+  }
+  $(window).scroll(function () {
+    let _t = $(window).scrollTop();
+    if (_t < 100) {
+      $('.goBack').hide();
+    } else {
+      $('.goBack').show();
+    }
+  });
+  $(document).on('click', '.goBack', function (e) {
+    $('body,html').animate({
+      scrollTop: 0
+    }, 500);
+  });
+</script>
+
+
+
+</body></html>
